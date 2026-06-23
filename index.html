@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prismatic Gallery</title>
+    <title>Modern Gallery</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="stars-bg"></div>
+    <div class="background-animation"></div>
     
     <div class="container">
         <header class="header">
-            <h1 class="title">Prismatic Gallery</h1>
-            <p class="subtitle">Explore stunning visuals</p>
+            <div class="header-content">
+                <h1 class="title">image gallery with lightbox</h1>
+                <p class="subtitle">Beautiful moments captured are here!</p>
+            </div>
         </header>
 
         <div class="gallery" id="gallery">
@@ -20,23 +22,39 @@
         </div>
     </div>
 
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox">
-        <div class="lightbox-content">
-            <button class="lightbox-close" id="lightboxClose" aria-label="Close">
-                <span>×</span>
+    <!-- Lightbox Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close gallery">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
             </button>
-            <img class="lightbox-image" id="lightboxImage" src="" alt="Gallery image">
-            <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous image">
-                <span>❮</span>
+
+            <button class="modal-nav modal-prev" id="modalPrev" aria-label="Previous image">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
             </button>
-            <button class="lightbox-next" id="lightboxNext" aria-label="Next image">
-                <span>❯</span>
-            </button>
-            <div class="lightbox-counter">
-                <span id="currentImage">1</span> / <span id="totalImages">1</span>
+
+            <div class="modal-image-container">
+                <img class="modal-image" id="modalImage" src="" alt="Gallery image">
             </div>
-            <div class="lightbox-title" id="lightboxTitle">Title</div>
+
+            <button class="modal-nav modal-next" id="modalNext" aria-label="Next image">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+            </button>
+
+            <div class="modal-info">
+                <h2 class="modal-title" id="modalTitle">Title</h2>
+                <div class="modal-counter">
+                    <span id="modalCurrent">1</span> / <span id="modalTotal">1</span>
+                </div>
+            </div>
         </div>
     </div>
 

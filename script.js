@@ -1,169 +1,174 @@
-// ===== IMAGE DATA =====
+// ===== IMAGE DATA WITH REAL URLs =====
 const images = [
-    { id: 1, url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=400&fit=crop', title: 'Mountain Peak' },
-    { id: 2, url: 'https://images.unsplash.com/photo-1519904981063-b0cf448d479e?w=500&h=400&fit=crop', title: 'Urban Architecture' },
-    { id: 3, url: 'https://images.unsplash.com/photo-1469022563149-aa64dbd37dae?w=500&h=400&fit=crop', title: 'Forest Path' },
-    { id: 4, url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&h=400&fit=crop', title: 'Ocean Waves' },
-    { id: 5, url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=500&h=400&fit=crop', title: 'City Lights' },
-    { id: 6, url: 'https://images.unsplash.com/photo-1464207687429-7505649dae38?w=500&h=400&fit=crop', title: 'Desert Landscape' },
-    { id: 7, url: 'https://images.unsplash.com/photo-1511379938547-c1f69b13d835?w=500&h=400&fit=crop', title: 'Autumn Colors' },
-    { id: 8, url: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=500&h=400&fit=crop', title: 'Coastal Beauty' },
-    { id: 9, url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&h=400&fit=crop', title: 'Alpine Snow' }
+    { 
+        title: 'Mountain Peak',
+        url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'Alpine Explorer',
+        url:'https://www.nationalparks.nsw.gov.au/-/media/npws/images/environment/alpine/kosciuszko-alpine-01.jpg'
+    },
+    {   
+        title: 'Ocean Waves',
+        url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'City Lights',
+        url: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'Desert Sand',
+        url: 'https://images.unsplash.com/photo-1464207687429-7505649dae38?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'Forest Nature',
+        url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'Sunset Valley',
+        url: 'https://images.unsplash.com/photo-1495567720989-cebdbdd97913?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'Lake Serenity',
+        url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=900&h=700&fit=crop'
+    },
+    { 
+        title: 'Coastal Beauty',
+        url: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=900&h=700&fit=crop'
+    }
 ];
-
-// ===== STATE MANAGEMENT =====
-let currentImageIndex = 0;
 
 // ===== DOM ELEMENTS =====
 const gallery = document.getElementById('gallery');
-const lightbox = document.getElementById('lightbox');
-const lightboxImage = document.getElementById('lightboxImage');
-const lightboxTitle = document.getElementById('lightboxTitle');
-const lightboxClose = document.getElementById('lightboxClose');
-const lightboxPrev = document.getElementById('lightboxPrev');
-const lightboxNext = document.getElementById('lightboxNext');
-const currentImageSpan = document.getElementById('currentImage');
-const totalImagesSpan = document.getElementById('totalImages');
+const modal = document.getElementById('modal');
+const modalImage = document.getElementById('modalImage');
+const modalTitle = document.getElementById('modalTitle');
+const modalOverlay = document.getElementById('modalOverlay');
+const modalClose = document.getElementById('modalClose');
+const modalPrev = document.getElementById('modalPrev');
+const modalNext = document.getElementById('modalNext');
+const modalCurrent = document.getElementById('modalCurrent');
+const modalTotal = document.getElementById('modalTotal');
 
-// ===== GALLERY GENERATION =====
+let currentIndex = 0;
+
+// ===== GENERATE GALLERY =====
 function generateGallery() {
     gallery.innerHTML = '';
     
     images.forEach((image, index) => {
-        const galleryItem = document.createElement('div');
-        galleryItem.className = 'gallery-item';
-        
-        galleryItem.innerHTML = `
-            <img src="${image.url}" alt="${image.title}">
-            <div class="overlay">
-                <div class="overlay-icon">🔍</div>
-                <span class="overlay-text">${image.title}</span>
+        const item = document.createElement('div');
+        item.className = 'gallery-item';
+        item.innerHTML = `
+            <img src="${image.url}" alt="${image.title}" class="gallery-item-image" loading="lazy">
+            <div class="gallery-item-overlay">
+                <div class="gallery-item-title">${image.title}</div>
             </div>
         `;
         
-        galleryItem.addEventListener('click', () => openLightbox(index));
-        gallery.appendChild(galleryItem);
+        item.addEventListener('click', () => openModal(index));
+        gallery.appendChild(item);
     });
-
-    totalImagesSpan.textContent = images.length;
+    
+    modalTotal.textContent = images.length;
 }
 
-// ===== LIGHTBOX FUNCTIONS =====
-function openLightbox(index) {
-    currentImageIndex = index;
+// ===== MODAL FUNCTIONS =====
+function openModal(index) {
+    currentIndex = index;
     const image = images[index];
     
-    lightbox.classList.add('active');
-    lightboxImage.src = image.url;
-    lightboxTitle.textContent = image.title;
-    currentImageSpan.textContent = index + 1;
+    modal.classList.add('active');
+    modalImage.src = image.url;
+    modalTitle.textContent = image.title;
+    modalCurrent.textContent = index + 1;
     
     document.body.style.overflow = 'hidden';
-    
-    // Add animation class
-    const content = document.querySelector('.lightbox-content');
-    content.style.animation = 'none';
-    setTimeout(() => {
-        content.style.animation = 'zoomIn 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
-    }, 10);
 }
 
-function closeLightbox() {
-    lightbox.classList.remove('active');
+function closeModal() {
+    modal.classList.remove('active');
     document.body.style.overflow = 'auto';
 }
 
-function navigatePrevious() {
-    currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
-    updateLightboxImage();
+function nextImage() {
+    currentIndex = (currentIndex + 1) % images.length;
+    updateModal();
 }
 
-function navigateNext() {
-    currentImageIndex = (currentImageIndex + 1) % images.length;
-    updateLightboxImage();
+function prevImage() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    updateModal();
 }
 
-function updateLightboxImage() {
-    const image = images[currentImageIndex];
+function updateModal() {
+    const image = images[currentIndex];
     
-    // Fade out effect
-    lightboxImage.style.opacity = '0.5';
+    // Fade effect
+    modalImage.style.opacity = '0.5';
     
     setTimeout(() => {
-        lightboxImage.src = image.url;
-        lightboxTitle.textContent = image.title;
-        currentImageSpan.textContent = currentImageIndex + 1;
-        
-        // Fade in effect
-        lightboxImage.style.opacity = '1';
+        modalImage.src = image.url;
+        modalTitle.textContent = image.title;
+        modalCurrent.textContent = currentIndex + 1;
+        modalImage.style.opacity = '1';
     }, 150);
 }
 
 // ===== EVENT LISTENERS =====
-lightboxClose.addEventListener('click', closeLightbox);
-lightboxPrev.addEventListener('click', navigatePrevious);
-lightboxNext.addEventListener('click', navigateNext);
-
-// Close lightbox when clicking on backdrop
-lightbox.addEventListener('click', function(e) {
-    if (e.target === this) {
-        closeLightbox();
-    }
-});
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', closeModal);
+modalPrev.addEventListener('click', prevImage);
+modalNext.addEventListener('click', nextImage);
 
 // Keyboard navigation
 document.addEventListener('keydown', (e) => {
-    if (!lightbox.classList.contains('active')) return;
+    if (!modal.classList.contains('active')) return;
     
     switch(e.key) {
-        case 'ArrowLeft':
-            navigatePrevious();
-            break;
         case 'ArrowRight':
-            navigateNext();
+            nextImage();
+            break;
+        case 'ArrowLeft':
+            prevImage();
             break;
         case 'Escape':
-            closeLightbox();
+            closeModal();
             break;
     }
 });
 
-// Touch swipe support for mobile
+// Touch swipe support
 let touchStartX = 0;
 let touchEndX = 0;
 
-lightbox.addEventListener('touchstart', (e) => {
+modal.addEventListener('touchstart', (e) => {
     touchStartX = e.changedTouches[0].screenX;
 }, false);
 
-lightbox.addEventListener('touchend', (e) => {
+modal.addEventListener('touchend', (e) => {
     touchEndX = e.changedTouches[0].screenX;
     handleSwipe();
 }, false);
 
 function handleSwipe() {
-    const swipeThreshold = 50;
+    const threshold = 50;
     const diff = touchStartX - touchEndX;
     
-    if (Math.abs(diff) > swipeThreshold) {
-        if (diff > 0) {
-            navigateNext(); // Swiped left
-        } else {
-            navigatePrevious(); // Swiped right
-        }
+    if (Math.abs(diff) > threshold) {
+        if (diff > 0) nextImage();
+        else prevImage();
     }
 }
 
-// ===== INITIALIZATION =====
-document.addEventListener('DOMContentLoaded', () => {
-    generateGallery();
-});
-
-// Add smooth transition for image changes
+// Add smooth transition for image
 const style = document.createElement('style');
 style.textContent = `
-    .lightbox-image {
+    .modal-image {
         transition: opacity 0.3s ease;
     }
 `;
 document.head.appendChild(style);
+
+// ===== INITIALIZE =====
+document.addEventListener('DOMContentLoaded', generateGallery);
